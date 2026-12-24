@@ -17,6 +17,7 @@
 <style>
 :root{--plum:#4A2545;--plum2:#5e3358;--coral:#E0644B;--coral2:#c9533b;--cream:#FFF6EE;--sand:#f6e9df;--ink:#2a1b27;--mute:#6e5a68;--line:#ead9cc;--card:#fff}
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 html{scroll-behavior:smooth}
 body{margin:0;font:17px/1.65 Heebo,"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--cream);overflow-x:hidden}
 h1,h2,h3{line-height:1.15;margin:0 0 .4em}
@@ -79,10 +80,12 @@ textarea{min-height:80px;resize:vertical}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chips label{font-weight:500;margin:0;display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--line);border-radius:999px;padding:7px 14px;cursor:pointer;background:#fff}
 .chips input{accent-color:var(--plum)}
+.other-input{margin-top:10px}
 .chips label:has(input:checked){border-color:var(--plum);background:#f6eef4}
 .consent{display:flex;gap:10px;align-items:flex-start;font-weight:500;font-size:15px}
 .consent input{margin-top:5px;accent-color:var(--plum);width:18px;height:18px;flex:none}
 .submit{width:100%;margin-top:8px;font-size:18px}
+.thanks{background:#e8f7ee;border:1.5px solid #25D366;border-radius:14px;padding:18px;text-align:center;font-size:18px;margin-top:10px}
 .err{color:#b3261e;font-size:14px;margin-top:8px;min-height:1em}
 .wa-ico{width:22px;height:22px}
 
@@ -218,8 +221,9 @@ footer a{font-weight:700;text-decoration:none;direction:ltr;display:inline-block
             <label><input type="checkbox" value="חשבון">חשבון</label>
             <label><input type="checkbox" value="עזרה בשיעורי בית">עזרה בשיעורי בית</label>
             <label><input type="checkbox" value="הכנה לחזרה לארץ">הכנה לחזרה לארץ</label>
-            <label><input type="checkbox" value="אחר">אחר</label>
-          </div></div>
+            <label><input type="checkbox" value="אחר" class="other-toggle">אחר</label>
+          </div>
+          <input type="text" class="other-input" name="מקצוע אחר" placeholder="איזה מקצוע?" hidden></div>
         <div class="f"><span class="lbl">סוג השיעור</span>
           <div class="chips" data-name="סוג השיעור" data-radio>
             <label><input type="radio" name="p-type" value="בזום" checked>בזום</label>
@@ -246,8 +250,9 @@ footer a{font-weight:700;text-decoration:none;direction:ltr;display:inline-block
             <label><input type="checkbox" value="אנגלית">אנגלית</label>
             <label><input type="checkbox" value="חשבון">חשבון</label>
             <label><input type="checkbox" value="עזרה בשיעורי בית">עזרה בשיעורי בית</label>
-            <label><input type="checkbox" value="אחר">אחר</label>
-          </div></div>
+            <label><input type="checkbox" value="אחר" class="other-toggle">אחר</label>
+          </div>
+          <input type="text" class="other-input" name="מקצוע אחר" placeholder="איזה מקצוע?" hidden></div>
         <div class="f"><span class="lbl">באילו שעות את פנויה?</span>
           <div class="chips" data-name="שעות פנויות">
             <label><input type="checkbox" value="אחר הצהריים">אחר הצהריים</label>
@@ -255,8 +260,9 @@ footer a{font-weight:700;text-decoration:none;direction:ltr;display:inline-block
             <label><input type="checkbox" value="לילה (לאמריקה)">לילה (לאמריקה)</label>
           </div></div>
         <div class="f"><label for="m-notes">עוד משהו?</label><textarea id="m-notes" name="הערות"></textarea></div>
-        <button class="btn submit" type="submit"><svg class="wa-ico" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.4z"/></svg>שליחה בוואטסאפ</button>
+        <button class="btn submit" type="submit" id="m-send">שליחת פרטים</button>
         <p class="err" aria-live="polite"></p>
+        <div class="thanks" hidden><b>תודה! קיבלנו את הפרטים 😊</b><br>נחזור אלייך בקרוב להיכרות.</div>
       </form>
     </div>
   </div>
@@ -286,6 +292,7 @@ footer a{font-weight:700;text-decoration:none;direction:ltr;display:inline-block
 <a class="float" href="https://wa.me/972504487639?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%9C%20%D7%A9%D7%99%D7%A2%D7%95%D7%A8%D7%99%D7%9D%20%D7%A4%D7%A8%D7%98%D7%99%D7%99%D7%9D%20%D7%91%D7%9E%D7%95%D7%A8%D7%94%2B" aria-label="שליחת הודעה בוואטסאפ" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.4z"/></svg></a>
 
 <script>
+document.querySelectorAll('.other-toggle').forEach(cb=>{const inp=cb.closest('.f').querySelector('.other-input');cb.addEventListener('change',()=>{inp.hidden=!cb.checked;if(cb.checked)inp.focus();else inp.value='';});});
 const WA='972504487639';
 const tabs={parents:document.getElementById('t-parents'),teachers:document.getElementById('t-teachers')};
 function show(k){for(const [n,b] of Object.entries(tabs)){const on=n===k;b.setAttribute('aria-selected',on);document.getElementById(b.getAttribute('aria-controls')).hidden=!on;}}
@@ -310,7 +317,24 @@ function send(form,title,extra){
 send(document.getElementById('f-parents'),'שלום, אני מחפש/ת מורה ב־מורה+',f=>{
   if(!f.querySelector('.chips[data-name="מקצועות"] input:checked'))return 'נא לבחור לפחות מקצוע אחד.';
   if(!f.querySelector('#p-ok').checked)return 'נא לאשר יצירת קשר.';return '';});
-send(document.getElementById('f-teachers'),'שלום, אני רוצה ללמד ב־מורה+');
+const GF='https://docs.google.com/forms/d/e/1FAIpQLSfpxBMM8etK3V6yzo-41vtvGTbuTURWje0mRBtn3wtYqmWeqQ/formResponse';
+const tf=document.getElementById('f-teachers');
+tf.addEventListener('submit',async e=>{
+  e.preventDefault();const err=tf.querySelector('.err');err.textContent='';
+  let ok=true;tf.querySelectorAll('[required]').forEach(el=>{if(!el.value.trim()){ok=false;el.style.borderColor='#b3261e';}else el.style.borderColor='';});
+  if(!ok){err.textContent='נא למלא את השדות המסומנים בכוכבית.';return;}
+  const d=new URLSearchParams();
+  d.append('entry.723380405',tf.querySelector('#m-name').value.trim());
+  d.append('entry.997367172',tf.querySelector('#m-phone').value.trim());
+  d.append('entry.720524744',tf.querySelector('#m-study').value.trim());
+  const groups=tf.querySelectorAll('.chips');
+  groups[0].querySelectorAll('input:checked').forEach(i=>{if(i.value==='אחר'){d.append('entry.658305924','__other_option__');d.append('entry.658305924.other_option_response',tf.querySelector('.other-input').value.trim()||'אחר');}else d.append('entry.658305924',i.value);});
+  groups[1].querySelectorAll('input:checked').forEach(i=>d.append('entry.1798547478',i.value));
+  d.append('entry.421497410',tf.querySelector('#m-notes').value.trim());
+  const b=tf.querySelector('#m-send');b.disabled=true;b.textContent='שולחת...';
+  try{await fetch(GF,{method:'POST',mode:'no-cors',body:d});tf.querySelectorAll('.f,.grid2,#m-send').forEach(el=>el.hidden=true);tf.querySelector('.thanks').hidden=false;}
+  catch(x){err.textContent='משהו השתבש. אפשר לנסות שוב או לכתוב לנו בוואטסאפ.';b.disabled=false;b.textContent='שליחת פרטים';}
+});
 </script>
 </body>
 </html>

@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>מורה+ | שיעורים פרטיים בזום לילדים בחו"ל</title>
+<meta name="description" content="סטודנטיות ובוגרות הוראה מחב&quot;ד, שנבחרו בקפידה, מלמדות בעברית בזום, מכל מקום בעולם. עברית, קריאה, לימודי קודש ועוד.">
+<meta property="og:title" content="מורה+ | שיעורים פרטיים בזום לילדים בחו&quot;ל">
+<meta property="og:description" content="סטודנטיות ובוגרות הוראה מחב&quot;ד מלמדות בעברית, מכל מקום בעולם.">
+<meta property="og:image" content="https://morahplus.github.io/img/og.png">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#4A2545">
+<link rel="icon" href="img/og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&display=swap">
+<style>
+:root{--plum:#4A2545;--plum2:#5e3358;--coral:#E0644B;--coral2:#c9533b;--cream:#FFF6EE;--sand:#f6e9df;--ink:#2a1b27;--mute:#6e5a68;--line:#ead9cc;--card:#fff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:17px/1.65 Heebo,"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--cream);overflow-x:hidden}
+h1,h2,h3{line-height:1.15;margin:0 0 .4em}
+a{color:inherit}
+.wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:700 17px Heebo,sans-serif;border:0;border-radius:14px;padding:14px 26px;min-height:50px;cursor:pointer;text-decoration:none;background:var(--coral);color:#fff;box-shadow:0 4px 0 var(--coral2);transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:transparent;box-shadow:inset 0 0 0 2px rgba(255,255,255,.7)}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.bh{position:absolute;top:8px;right:14px;font-size:13px;font-weight:700;color:var(--coral);z-index:30}
+
+/* header */
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+header .wrap{display:flex;align-items:center;justify-content:space-between;min-height:76px}
+header img{height:48px;display:block}
+header .btn{padding:10px 20px;min-height:44px;font-size:16px;background:var(--plum);box-shadow:none}
+
+/* hero */
+.hero{background:var(--plum);color:#fff;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;padding-block:70px 80px}
+.hero h1{font-size:clamp(38px,5.4vw,62px);font-weight:900;letter-spacing:-.5px}
+.hero h1 em{font-style:normal;color:var(--coral)}
+.hero .sub{font-size:clamp(18px,2vw,21px);opacity:.92;max-width:560px;margin:0 0 30px}
+.hero .ctas{display:flex;gap:14px;flex-wrap:wrap}
+.hero .note{font-size:14px;opacity:.75;margin-top:16px}
+.art{position:relative;aspect-ratio:1;max-width:420px;width:100%;justify-self:center}
+.art svg{width:100%;height:100%;direction:ltr}
+
+/* strip */
+.strip{background:#fff;border-bottom:1px solid var(--line)}
+.strip .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;padding-block:28px}
+.pt{display:flex;gap:14px;align-items:flex-start}
+.pt i{flex:none;width:46px;height:46px;border-radius:14px;background:var(--sand);display:grid;place-items:center;color:var(--plum)}
+.pt b{display:block;font-size:18px;color:var(--plum)}
+.pt span{font-size:15px;color:var(--mute)}
+
+/* signup */
+.signup{padding-block:70px}
+.signup .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:50px;align-items:start}
+.signup h2{font-size:clamp(30px,3.6vw,42px);font-weight:900;color:var(--plum)}
+.signup .lead{color:var(--mute);font-size:18px}
+.steps{list-style:none;padding:0;margin:28px 0;display:grid;gap:14px}
+.steps li{display:flex;gap:12px;align-items:center;font-weight:700;color:var(--plum)}
+.steps li b{width:34px;height:34px;border-radius:50%;background:var(--plum);color:#fff;display:grid;place-items:center;font-size:15px;flex:none}
+.small{font-size:14px;color:var(--mute)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:0 10px 40px rgba(74,37,69,.08);overflow:hidden}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:6px;background:var(--sand)}
+.tabs button{font:700 17px Heebo,sans-serif;border:0;border-radius:14px;padding:12px;background:transparent;color:var(--plum);cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--plum);color:#fff}
+form{padding:26px 28px 30px}
+form h3{font-size:26px;color:var(--plum);font-weight:800;margin:0}
+form .hint{color:var(--mute);margin:0 0 18px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.f{margin-bottom:16px}
+label,.lbl{display:block;font-weight:700;font-size:15px;margin-bottom:6px}
+.req{color:var(--coral)}
+input[type=text],input[type=tel],select,textarea{width:100%;font:16px Heebo,sans-serif;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);min-height:48px}
+input:focus,select:focus,textarea:focus{border-color:var(--plum);outline:none}
+textarea{min-height:80px;resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{font-weight:500;margin:0;display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--line);border-radius:999px;padding:7px 14px;cursor:pointer;background:#fff}
+.chips input{accent-color:var(--plum)}
+.chips label:has(input:checked){border-color:var(--plum);background:#f6eef4}
+.consent{display:flex;gap:10px;align-items:flex-start;font-weight:500;font-size:15px}
+.consent input{margin-top:5px;accent-color:var(--plum);width:18px;height:18px;flex:none}
+.submit{width:100%;margin-top:8px;font-size:18px}
+.err{color:#b3261e;font-size:14px;margin-top:8px;min-height:1em}
+.wa-ico{width:22px;height:22px}
+
+/* about */
+.about{background:#fff;border-top:1px solid var(--line);padding-block:60px}
+.about h2{font-size:clamp(28px,3.2vw,38px);font-weight:900;color:var(--plum)}
+.about .lead{color:var(--mute);font-size:18px;max-width:720px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:28px 0}
+.cards div{background:var(--cream);border-radius:18px;padding:22px}
+.cards i{width:44px;height:44px;border-radius:12px;background:#fff;display:grid;place-items:center;color:var(--coral);margin-bottom:10px}
+.cards b{display:block;font-size:19px;color:var(--plum);margin-bottom:4px}
+.cards span{color:var(--mute);font-size:16px}
+.sig{display:flex;gap:14px;align-items:center;border-top:1px solid var(--line);padding-top:22px}
+.sig .av{width:52px;height:52px;border-radius:50%;background:var(--plum);color:#fff;display:grid;place-items:center;font-weight:900;font-size:22px;flex:none}
+.sig p{margin:0;font-size:17px}
+.sig small{color:var(--mute);font-size:14px}
+
+/* footer */
+footer{background:var(--plum);color:#fff;padding-block:40px}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+footer img{height:46px}
+footer p{margin:4px 0;font-size:14px;opacity:.8}
+footer a{font-weight:700;text-decoration:none;direction:ltr;display:inline-block}
+
+.float{position:fixed;bottom:18px;left:18px;z-index:40;width:58px;height:58px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.float svg{width:32px;height:32px}
+
+@media(max-width:860px){
+  .hero .wrap{grid-template-columns:1fr;padding-block:44px 50px;gap:10px}
+  .art{max-width:300px;order:2}
+  .strip .wrap{grid-template-columns:1fr;gap:16px}
+  .signup{padding-block:44px}
+  .signup .wrap{grid-template-columns:1fr;gap:24px}
+  .steps{margin:18px 0 0}
+  .cards{grid-template-columns:1fr}
+  form{padding:22px 18px 24px}
+  header img{height:40px}
+}
+@media(max-width:480px){.grid2{grid-template-columns:1fr}.hero .ctas .btn{flex:1;padding:12px 12px;font-size:16px;white-space:nowrap}header .wrap{padding-right:40px}.bh{top:28px;right:10px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<span class="bh">ב"ה</span>
+
+<header>
+  <div class="wrap">
+    <a href="#top" aria-label="מורה+ – דף הבית"><img src="img/logo.svg" alt="מורה+"></a>
+    <a class="btn" href="#signup" data-tab="parents">מציאת מורה</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <h1>שיעורים פרטיים בזום<br>לילדים <em>בחו"ל</em></h1>
+      <p class="sub">סטודנטיות ובוגרות הוראה מחב"ד, שנבחרו בקפידה, מלמדות בעברית מכל מקום בעולם.</p>
+      <div class="ctas">
+        <a class="btn" href="#signup" data-tab="parents">אני מחפש/ת מורה</a>
+        <a class="btn ghost" href="#signup" data-tab="teachers">אני רוצה ללמד</a>
+      </div>
+      <p class="note">השארת פרטים ללא תשלום וללא התחייבות</p>
+    </div>
+    <div class="art" aria-hidden="true">
+      <svg viewBox="0 0 400 400">
+        <circle cx="200" cy="200" r="185" fill="#5e3358"/>
+        <g transform="rotate(-8 120 140)"><rect x="40" y="70" width="160" height="120" rx="16" fill="#FFF6EE"/>
+          <text x="180" y="105" font-family="Heebo" font-size="20" font-weight="700" fill="#4A2545" text-anchor="end">עברית</text>
+          <text x="120" y="160" font-family="Heebo" font-size="46" font-weight="900" fill="#E0644B" text-anchor="middle">א ב ג</text></g>
+        <g transform="rotate(7 290 160)"><rect x="215" y="95" width="150" height="115" rx="16" fill="#fff"/>
+          <text x="350" y="130" font-family="Heebo" font-size="19" font-weight="700" fill="#4A2545" text-anchor="end">English</text>
+          <text x="290" y="180" font-family="Heebo" font-size="40" font-weight="900" fill="#E0644B" text-anchor="middle">A B C</text></g>
+        <g transform="translate(200 280)">
+          <rect x="-150" y="-50" width="300" height="140" rx="18" fill="#3a1c36" opacity=".55"/>
+          <rect x="-140" y="-42" width="280" height="122" rx="14" fill="#FFF6EE"/>
+          <rect x="-125" y="-28" width="250" height="94" rx="8" fill="#f6e9df"/>
+          <circle cx="-30" cy="10" r="20" fill="#4A2545"/><rect x="-55" y="32" width="50" height="34" rx="18" fill="#4A2545"/>
+          <circle cx="45" cy="10" r="20" fill="#E0644B"/><rect x="20" y="32" width="50" height="34" rx="18" fill="#E0644B"/>
+          <rect x="-30" y="90" width="60" height="10" rx="5" fill="#3a1c36" opacity=".55"/>
+        </g>
+        <g transform="translate(335 255)"><circle r="30" fill="#E0644B"/><path d="M-13 0H13M0-13V13" stroke="#fff" stroke-width="7" stroke-linecap="round"/></g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="strip" aria-label="למה מורה+">
+  <div class="wrap">
+    <div class="pt"><i><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></i><div><b>מכל מקום בעולם</b><span>שיעורים בזום, בשעות שמתאימות לאזור הזמן שלכם</span></div></div>
+    <div class="pt"><i><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></i><div><b>בעברית ובשפה שלכם</b><span>עברית, קריאה, לימודי קודש, אנגלית ועזרה בשיעורי בית</span></div></div>
+    <div class="pt"><i><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg></i><div><b>יחס אישי</b><span>מורה קבועה שמכירה את הילד ואת הקצב שלו</span></div></div>
+  </div>
+</section>
+
+<section class="signup" id="signup">
+  <div class="wrap">
+    <div>
+      <h2>בואו נמצא את המורה שמתאימה לכם.</h2>
+      <p class="lead">מלאו את הפרטים, והם יישלחו אלינו בוואטסאפ. נחזור אליכם כדי להתאים מורה לפי הצרכים, אזור הזמן והתקציב שלכם.</p>
+      <ol class="steps">
+        <li><b>1</b>משאירים פרטים</li>
+        <li><b>2</b>אנחנו מתאימים מורה</li>
+        <li><b>3</b>מתאמים שיעור ראשון</li>
+      </ol>
+      <p class="small">אין התחייבות בהשארת פרטים. בשלב זה לא מתבצע תשלום באתר.</p>
+    </div>
+
+    <div class="card">
+      <div class="tabs" role="tablist">
+        <button role="tab" id="t-parents" aria-controls="f-parents" aria-selected="true">להורים</button>
+        <button role="tab" id="t-teachers" aria-controls="f-teachers" aria-selected="false">למורות</button>
+      </div>
+
+      <form id="f-parents" role="tabpanel" aria-labelledby="t-parents" novalidate>
+        <h3>מחפשים מורה פרטית?</h3>
+        <p class="hint">ספרו לנו מה הילד צריך.</p>
+        <div class="grid2">
+          <div class="f"><label for="p-name">שם ההורה <span class="req">*</span></label><input type="text" id="p-name" name="שם ההורה" required autocomplete="name"></div>
+          <div class="f"><label for="p-phone">טלפון / וואטסאפ <span class="req">*</span></label><input type="tel" id="p-phone" name="טלפון" required autocomplete="tel" placeholder="כולל קידומת מדינה" dir="ltr"></div>
+        </div>
+        <div class="grid2">
+          <div class="f"><label for="p-grade">כיתה <span class="req">*</span></label>
+            <select id="p-grade" name="כיתה" required><option value="">בחרו</option><option>גן</option><option>כיתה א׳</option><option>כיתה ב׳</option><option>כיתה ג׳</option><option>כיתה ד׳</option><option>כיתה ה׳</option><option>כיתה ו׳</option><option>כיתה ז׳</option><option>כיתה ח׳</option><option>תיכון</option></select></div>
+          <div class="f"><label for="p-country">מדינה ואזור זמן <span class="req">*</span></label><input type="text" id="p-country" name="מדינה ואזור זמן" required placeholder="לדוגמה: לונדון, אנגליה"></div>
+        </div>
+        <div class="f"><span class="lbl">מקצועות <span class="req">*</span></span>
+          <div class="chips" data-name="מקצועות">
+            <label><input type="checkbox" value="עברית וקריאה">עברית וקריאה</label>
+            <label><input type="checkbox" value="עברית מדוברת">עברית מדוברת</label>
+            <label><input type="checkbox" value="לימודי קודש">לימודי קודש</label>
+            <label><input type="checkbox" value="אנגלית">אנגלית</label>
+            <label><input type="checkbox" value="חשבון">חשבון</label>
+            <label><input type="checkbox" value="עזרה בשיעורי בית">עזרה בשיעורי בית</label>
+            <label><input type="checkbox" value="הכנה לחזרה לארץ">הכנה לחזרה לארץ</label>
+            <label><input type="checkbox" value="אחר">אחר</label>
+          </div></div>
+        <div class="f"><span class="lbl">סוג השיעור</span>
+          <div class="chips" data-name="סוג השיעור" data-radio>
+            <label><input type="radio" name="p-type" value="בזום" checked>בזום</label>
+            <label><input type="radio" name="p-type" value="פרונטלי (בארץ)">פרונטלי (בארץ)</label>
+          </div></div>
+        <div class="f"><label for="p-notes">הערות</label><textarea id="p-notes" name="הערות" placeholder="משהו שחשוב לנו לדעת?"></textarea></div>
+        <label class="consent"><input type="checkbox" id="p-ok" required>אני מסכים/ה שמורה+ תיצור איתי קשר לצורך התאמת שיעורים.</label>
+        <button class="btn submit" type="submit"><svg class="wa-ico" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.4z"/></svg>שליחה בוואטסאפ</button>
+        <p class="err" aria-live="polite"></p>
+      </form>
+
+      <form id="f-teachers" role="tabpanel" aria-labelledby="t-teachers" novalidate hidden>
+        <h3>רוצה ללמד ב־מורה+?</h3>
+        <p class="hint">ספרי לנו קצת על עצמך, ונחזור אלייך להיכרות.</p>
+        <div class="grid2">
+          <div class="f"><label for="m-name">שם מלא <span class="req">*</span></label><input type="text" id="m-name" name="שם" required autocomplete="name"></div>
+          <div class="f"><label for="m-phone">טלפון <span class="req">*</span></label><input type="tel" id="m-phone" name="טלפון" required autocomplete="tel" dir="ltr"></div>
+        </div>
+        <div class="f"><label for="m-study">איפה את לומדת או למדת הוראה? <span class="req">*</span></label><input type="text" id="m-study" name="לימודים" required placeholder="שם המכללה ושנת לימודים"></div>
+        <div class="f"><span class="lbl">מה תוכלי ללמד?</span>
+          <div class="chips" data-name="מקצועות">
+            <label><input type="checkbox" value="עברית וקריאה">עברית וקריאה</label>
+            <label><input type="checkbox" value="לימודי קודש">לימודי קודש</label>
+            <label><input type="checkbox" value="אנגלית">אנגלית</label>
+            <label><input type="checkbox" value="חשבון">חשבון</label>
+            <label><input type="checkbox" value="עזרה בשיעורי בית">עזרה בשיעורי בית</label>
+            <label><input type="checkbox" value="אחר">אחר</label>
+          </div></div>
+        <div class="f"><span class="lbl">באילו שעות את פנויה?</span>
+          <div class="chips" data-name="שעות פנויות">
+            <label><input type="checkbox" value="אחר הצהריים">אחר הצהריים</label>
+            <label><input type="checkbox" value="ערב">ערב</label>
+            <label><input type="checkbox" value="לילה (לאמריקה)">לילה (לאמריקה)</label>
+          </div></div>
+        <div class="f"><label for="m-notes">עוד משהו?</label><textarea id="m-notes" name="הערות"></textarea></div>
+        <button class="btn submit" type="submit"><svg class="wa-ico" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.4z"/></svg>שליחה בוואטסאפ</button>
+        <p class="err" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="wrap">
+    <h2>מי אנחנו</h2>
+    <p class="lead"><b>מורה+</b> מחבר בין ילדים בחו"ל, ילדי שלוחים ומשפחות ישראליות, לבין מורות צעירות מחב"ד שמלמדות בעברית, בזום.</p>
+    <div class="cards">
+      <div><i><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg></i><b>מורות צעירות מחב"ד</b><span>רוב המורות לומדות או למדו הוראה במכללת בית רבקה בכפר חב"ד.</span></div>
+      <div><i><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0"/><path d="m16 11 2 2 4-4"/></svg></i><b>היכרות אישית</b><span>כל מורה עוברת היכרות אישית לפני שהיא מתחילה ללמד.</span></div>
+      <div><i><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h10M4 18h7"/><circle cx="18" cy="15" r="3"/></svg></i><b>התאמה מדויקת</b><span>מתאימים לכל ילד מורה לפי המקצוע, הכיתה, אזור הזמן והתקציב.</span></div>
+    </div>
+    <div class="sig"><div class="av">ר</div><div><p>"חשוב לי להכיר אישית את המורות שמצטרפות ולמצוא לכל ילד את המורה שמתאימה לו."</p><small>רבקה, מייסדת ומנהלת מורה+</small></div></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><img src="img/logo-white.svg" alt="מורה+"><p>שיעורים פרטיים בזום, בארץ ובעולם</p><p>מורה+ הוא מיזם עצמאי ואינו מטעם מכללת בית רבקה.</p></div>
+    <div><p>וואטסאפ / טלפון</p><a href="https://wa.me/972504487639">‎+972 50-448-7639</a></div>
+  </div>
+</footer>
+
+<a class="float" href="https://wa.me/972504487639?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%9C%20%D7%A9%D7%99%D7%A2%D7%95%D7%A8%D7%99%D7%9D%20%D7%A4%D7%A8%D7%98%D7%99%D7%99%D7%9D%20%D7%91%D7%9E%D7%95%D7%A8%D7%94%2B" aria-label="שליחת הודעה בוואטסאפ" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.4z"/></svg></a>
+
+<script>
+const WA='972504487639';
+const tabs={parents:document.getElementById('t-parents'),teachers:document.getElementById('t-teachers')};
+function show(k){for(const [n,b] of Object.entries(tabs)){const on=n===k;b.setAttribute('aria-selected',on);document.getElementById(b.getAttribute('aria-controls')).hidden=!on;}}
+tabs.parents.onclick=()=>show('parents');tabs.teachers.onclick=()=>show('teachers');
+document.querySelectorAll('[data-tab]').forEach(a=>a.addEventListener('click',()=>show(a.dataset.tab)));
+function collect(form,title){
+  const lines=[title,''];let ok=true;
+  form.querySelectorAll('input[type=text],input[type=tel],select,textarea').forEach(el=>{
+    const v=el.value.trim();if(el.required&&!v){ok=false;el.style.borderColor='#b3261e';}else el.style.borderColor='';
+    if(v)lines.push(el.name+': '+v);});
+  form.querySelectorAll('.chips').forEach(g=>{const v=[...g.querySelectorAll('input:checked')].map(i=>i.value);if(v.length)lines.push(g.dataset.name+': '+v.join(', '));});
+  return {ok,text:lines.join('\n')};
+}
+function send(form,title,extra){
+  form.addEventListener('submit',e=>{
+    e.preventDefault();const err=form.querySelector('.err');err.textContent='';
+    const r=collect(form,title);const msg=extra?extra(form):'';
+    if(!r.ok||msg){err.textContent=msg||'נא למלא את השדות המסומנים בכוכבית.';return;}
+    window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(r.text),'_blank');
+  });
+}
+send(document.getElementById('f-parents'),'שלום, אני מחפש/ת מורה ב־מורה+',f=>{
+  if(!f.querySelector('.chips[data-name="מקצועות"] input:checked'))return 'נא לבחור לפחות מקצוע אחד.';
+  if(!f.querySelector('#p-ok').checked)return 'נא לאשר יצירת קשר.';return '';});
+send(document.getElementById('f-teachers'),'שלום, אני רוצה ללמד ב־מורה+');
+</script>
+</body>
+</html>

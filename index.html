@@ -80,6 +80,7 @@ textarea{min-height:80px;resize:vertical}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chips label{font-weight:500;margin:0;display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--line);border-radius:999px;padding:7px 14px;cursor:pointer;background:#fff}
 .chips input{accent-color:var(--plum)}
+.price{position:relative}.price span{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--mute);font-weight:700}
 .other-input{margin-top:10px}
 .chips label:has(input:checked){border-color:var(--plum);background:#f6eef4}
 .consent{display:flex;gap:10px;align-items:flex-start;font-weight:500;font-size:15px}
@@ -285,6 +286,7 @@ header.scrolled{box-shadow:0 6px 24px rgba(74,37,69,.12)}
             <label><input type="checkbox" value="ערב">ערב</label>
             <label><input type="checkbox" value="לילה (לאמריקה)">לילה (לאמריקה)</label>
           </div></div>
+        <div class="f"><label for="m-price">כמה את רוצה לקבל לשיעור של שעה? <span class="req">*</span></label><div class="price"><input type="text" id="m-price" name="מחיר לשעה" required inputmode="numeric" placeholder="לדוגמה: 80"><span>₪</span></div></div>
         <div class="f"><label for="m-notes">עוד משהו?</label><textarea id="m-notes" name="הערות"></textarea></div>
         <button class="btn submit" type="submit" id="m-send">שליחת פרטים</button>
         <p class="err" aria-live="polite"></p>
@@ -364,6 +366,7 @@ tf.addEventListener('submit',async e=>{
   const groups=tf.querySelectorAll('.chips');
   groups[0].querySelectorAll('input:checked').forEach(i=>{if(i.value==='אחר'){d.append('entry.658305924','__other_option__');d.append('entry.658305924.other_option_response',tf.querySelector('.other-input').value.trim()||'אחר');}else d.append('entry.658305924',i.value);});
   groups[1].querySelectorAll('input:checked').forEach(i=>d.append('entry.1798547478',i.value));
+  d.append('entry.2080696626',tf.querySelector('#m-price').value.trim());
   d.append('entry.421497410',tf.querySelector('#m-notes').value.trim());
   const b=tf.querySelector('#m-send');b.disabled=true;b.textContent='שולחת...';
   try{await fetch(GF,{method:'POST',mode:'no-cors',body:d});tf.querySelectorAll('.f,.grid2,#m-send').forEach(el=>el.hidden=true);tf.querySelector('.thanks').hidden=false;}

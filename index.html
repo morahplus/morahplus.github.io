@@ -56,6 +56,7 @@ header .btn{padding:10px 20px;min-height:44px;font-size:16px;background:var(--pl
 
 /* signup */
 .signup{padding-block:70px}
+#form{scroll-margin-top:96px}
 .signup .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:50px;align-items:start}
 .signup h2{font-size:clamp(30px,3.6vw,42px);font-weight:900;color:var(--plum)}
 .signup .lead{color:var(--mute);font-size:18px}
@@ -120,6 +121,7 @@ footer a{font-weight:700;text-decoration:none;direction:ltr;display:inline-block
   .strip .wrap{grid-template-columns:1fr;gap:16px}
   .signup{padding-block:44px}
   .signup .wrap{grid-template-columns:1fr;gap:24px}
+  .signup .wrap > .card{order:-1}
   .steps{margin:18px 0 0}
   .cards{grid-template-columns:1fr}
   form{padding:22px 18px 24px}
@@ -161,7 +163,7 @@ header.scrolled{box-shadow:0 6px 24px rgba(74,37,69,.12)}
 <header>
   <div class="wrap">
     <a href="#top" aria-label="מורה+ – דף הבית"><img src="img/logo.svg" alt="מורה+"></a>
-    <a class="btn" href="#signup" data-tab="parents">מציאת מורה</a>
+    <a class="btn" href="#form" data-tab="parents">מציאת מורה</a>
   </div>
 </header>
 
@@ -172,8 +174,8 @@ header.scrolled{box-shadow:0 6px 24px rgba(74,37,69,.12)}
       <h1>מורה מהבית,<br><em>בכל מקום בעולם</em></h1>
       <p class="sub">שיעורים פרטיים בזום, בארץ ובעולם. סטודנטיות ובוגרות הוראה מחב"ד, שנבחרו בקפידה, מלמדות את הילדים שלכם מהבית.</p>
       <div class="ctas">
-        <a class="btn" href="#signup" data-tab="parents">אני מחפש/ת מורה</a>
-        <a class="btn ghost" href="#signup" data-tab="teachers">אני רוצה ללמד</a>
+        <a class="btn" href="#form" data-tab="parents">אני מחפש/ת מורה</a>
+        <a class="btn ghost" href="#form" data-tab="teachers">אני רוצה ללמד</a>
       </div>
       <p class="note">השארת פרטים ללא תשלום וללא התחייבות</p>
     </div>
@@ -221,7 +223,7 @@ header.scrolled{box-shadow:0 6px 24px rgba(74,37,69,.12)}
       <p class="small">אין התחייבות בהשארת פרטים. בשלב זה לא מתבצע תשלום באתר.</p>
     </div>
 
-    <div class="card">
+    <div class="card" id="form">
       <div class="tabs" role="tablist">
         <button role="tab" id="t-parents" aria-controls="f-parents" aria-selected="true">להורים</button>
         <button role="tab" id="t-teachers" aria-controls="f-teachers" aria-selected="false">למורות</button>
@@ -322,7 +324,7 @@ header.scrolled{box-shadow:0 6px 24px rgba(74,37,69,.12)}
 <script>
 document.querySelectorAll('.other-toggle').forEach(cb=>{const inp=cb.closest('.f').querySelector('.other-input');cb.addEventListener('change',()=>{inp.hidden=!cb.checked;if(cb.checked)inp.focus();else inp.value='';});});
 // scroll effects
-(()=>{const items=[...document.querySelectorAll('.strip .pt, .signup .wrap > div, .about h2, .about .lead, .cards > div, .sig, footer .wrap > div')];
+(()=>{const items=[...document.querySelectorAll('.strip .pt, .signup .wrap > div:not(.card), .about h2, .about .lead, .cards > div, .sig, footer .wrap > div')];
 items.forEach((el,i)=>{el.classList.add('reveal');const sib=[...el.parentElement.children].indexOf(el);el.style.transitionDelay=(sib*0.12)+'s';});
 if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.15,rootMargin:'0px 0px -40px 0px'});items.forEach(el=>io.observe(el));}else items.forEach(el=>el.classList.add('in'));
 const hd=document.querySelector('header'),pr=document.querySelector('.progress'),art=document.querySelector('.art svg');

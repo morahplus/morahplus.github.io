@@ -213,6 +213,17 @@ header.scrolled{box-shadow:0 6px 24px rgba(74,37,69,.12)}
 <section class="signup" id="signup">
   <div class="wrap">
     <div>
+      <div id="side-t" hidden>
+      <h2>מלמדת מהבית, בזמן שנוח לך.</h2>
+      <p class="lead">ממלאים את הטופס, וכשתגיע פנייה של תלמיד שמתאימה למקצועות ולשעות שלך, ניצור איתך קשר.</p>
+      <ol class="steps">
+        <li><b>1</b>נרשמות בטופס</li>
+        <li><b>2</b>מקבלות פנייה מתאימה</li>
+        <li><b>3</b>מלמדות בזום, מהבית</li>
+      </ol>
+      <p class="small">ההרשמה חינם. ההורים משלמים ישירות לך.</p>
+      </div>
+      <div id="side-p">
       <h2>בואו נמצא את המורה שמתאימה לכם.</h2>
       <p class="lead">מלאו את הפרטים, והם יישלחו אלינו בוואטסאפ. נחזור אליכם כדי להתאים מורה לפי הצרכים, השעות והתקציב שלכם.</p>
       <ol class="steps">
@@ -221,6 +232,7 @@ header.scrolled{box-shadow:0 6px 24px rgba(74,37,69,.12)}
         <li><b>3</b>מתאמים שיעור ראשון</li>
       </ol>
       <p class="small">אין התחייבות בהשארת פרטים. בשלב זה לא מתבצע תשלום באתר.</p>
+      </div>
     </div>
 
     <div class="card" id="form">
@@ -335,7 +347,7 @@ function onScroll(){const y=scrollY,h=document.documentElement.scrollHeight-inne
 addEventListener('scroll',onScroll,{passive:true});onScroll();})();
 const WA='972504487639';
 const tabs={parents:document.getElementById('t-parents'),teachers:document.getElementById('t-teachers')};
-function show(k){for(const [n,b] of Object.entries(tabs)){const on=n===k;b.setAttribute('aria-selected',on);document.getElementById(b.getAttribute('aria-controls')).hidden=!on;}}
+function show(k){for(const [n,b] of Object.entries(tabs)){const on=n===k;b.setAttribute('aria-selected',on);document.getElementById(b.getAttribute('aria-controls')).hidden=!on;}document.getElementById('side-p').hidden=k!=='parents';document.getElementById('side-t').hidden=k!=='teachers';}
 tabs.parents.onclick=()=>show('parents');tabs.teachers.onclick=()=>show('teachers');
 document.querySelectorAll('[data-tab]').forEach(a=>a.addEventListener('click',()=>show(a.dataset.tab)));
 function collect(form,title){

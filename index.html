@@ -271,7 +271,9 @@ header.scrolled{box-shadow:0 6px 24px rgba(74,37,69,.12)}
           <div class="f"><label for="m-name">שם מלא <span class="req">*</span></label><input type="text" id="m-name" name="שם" required autocomplete="name"></div>
           <div class="f"><label for="m-phone">טלפון <span class="req">*</span></label><input type="tel" id="m-phone" name="טלפון" required autocomplete="tel" dir="ltr"></div>
         </div>
-        <div class="f"><label for="m-study">איפה את לומדת או למדת הוראה? <span class="req">*</span></label><input type="text" id="m-study" name="לימודים" required placeholder="שם המכללה ושנת לימודים"></div>
+        <div class="f"><label for="m-study">איפה את לומדת או למדת הוראה? <span class="req">*</span></label><input type="text" id="m-study" name="לימודים" required placeholder="שם המכללה"></div>
+        <div class="f"><label for="m-year">באיזו שנה את? <span class="req">*</span></label><select id="m-year" required><option value="">בחרי</option><option>שנה א׳</option><option>שנה ב׳</option><option>שנה ג׳</option><option>שנה ד׳</option><option>סיימתי תואר</option></select></div>
+        <div class="f"><label for="m-work">אני עובדת כמורה ל...</label><input type="text" id="m-work" placeholder="לדוגמה: חשבון בכיתות ג׳–ד׳ בבית ספר"></div>
         <div class="f"><span class="lbl">מה תוכלי ללמד?</span>
           <div class="chips" data-name="מקצועות">
             <label><input type="checkbox" value="עברית וקריאה">עברית וקריאה</label>
@@ -364,12 +366,12 @@ tf.addEventListener('submit',async e=>{
   const d=new URLSearchParams();
   d.append('entry.723380405',tf.querySelector('#m-name').value.trim());
   d.append('entry.997367172',tf.querySelector('#m-phone').value.trim());
-  d.append('entry.720524744',tf.querySelector('#m-study').value.trim());
+  d.append('entry.720524744',tf.querySelector('#m-study').value.trim()+' · '+tf.querySelector('#m-year').value);
   const groups=tf.querySelectorAll('.chips');
   groups[0].querySelectorAll('input:checked').forEach(i=>{if(i.value==='אחר'){d.append('entry.658305924','__other_option__');d.append('entry.658305924.other_option_response',tf.querySelector('.other-input').value.trim()||'אחר');}else d.append('entry.658305924',i.value);});
   groups[1].querySelectorAll('input:checked').forEach(i=>d.append('entry.1798547478',i.value));
   d.append('entry.2080696626',tf.querySelector('#m-price').value.trim());
-  d.append('entry.421497410',tf.querySelector('#m-notes').value.trim());
+  {const w=tf.querySelector('#m-work').value.trim(),n=tf.querySelector('#m-notes').value.trim();d.append('entry.421497410',[w?'עובדת כמורה ל: '+w:'',n].filter(Boolean).join(' | '));}
   const b=tf.querySelector('#m-send');b.disabled=true;b.textContent='שולחת...';
   try{await fetch(GF,{method:'POST',mode:'no-cors',body:d});tf.querySelectorAll('.f,.grid2,#m-send').forEach(el=>el.hidden=true);tf.querySelector('.thanks').hidden=false;}
   catch(x){err.textContent='משהו השתבש. אפשר לנסות שוב או לכתוב לנו בוואטסאפ.';b.disabled=false;b.textContent='שליחת פרטים';}

@@ -285,7 +285,7 @@ header.scrolled{box-shadow:0 6px 24px rgba(74,37,69,.12)}
         </div>
         <div class="f"><label for="m-study">איפה את לומדת או למדת הוראה? <span class="req">*</span></label><input type="text" id="m-study" name="לימודים" required placeholder="שם המכללה"></div>
         <div class="f"><label for="m-year">באיזו שנה את? <span class="req">*</span></label><select id="m-year" required><option value="">בחרי</option><option>שנה א׳</option><option>שנה ב׳</option><option>שנה ג׳</option><option>שנה ד׳</option><option>סיימתי תואר</option></select></div>
-        <div class="f"><label for="m-work">אני עובדת כמורה ל...</label><input type="text" id="m-work" placeholder="לדוגמה: חשבון בכיתות ג׳–ד׳ בבית ספר"></div>
+        <div class="f"><label for="m-work">איפה ומה את מלמדת היום? <span style="font-weight:400;color:#7a5a70">(לא חובה)</span></label><input type="text" id="m-work" placeholder="לדוגמה: חשבון בכיתות ג׳–ד׳, בבית ספר חב״ד בצפת"></div>
         <div class="f"><span class="lbl">מה תוכלי ללמד?</span>
           <div class="chips" data-name="מקצועות">
             <label><input type="checkbox" value="עברית וקריאה">עברית וקריאה</label>
@@ -302,7 +302,7 @@ header.scrolled{box-shadow:0 6px 24px rgba(74,37,69,.12)}
             <label><input type="checkbox" value="ערב">ערב</label>
             <label><input type="checkbox" value="לילה (לאמריקה)">לילה (לאמריקה)</label>
           </div></div>
-        <div class="f"><label for="m-price">כמה את רוצה לקבל לשיעור של 45 דקות? <span class="req">*</span></label><div class="price"><input type="text" id="m-price" name="מחיר ל־45 דקות" required inputmode="numeric"><span>₪</span></div></div>
+        <div class="f"><label for="m-price">כמה את רוצה לקבל לשיעור של שעה? <span class="req">*</span></label><div class="price"><input type="text" id="m-price" name="מחיר לשעה" required inputmode="numeric"><span>₪</span></div></div>
         <div class="f"><label for="m-notes">עוד משהו?</label><textarea id="m-notes" name="הערות"></textarea></div>
         <button class="btn submit" type="submit" id="m-send">שליחת פרטים</button>
         <p class="err" aria-live="polite"></p>
@@ -382,8 +382,8 @@ tf.addEventListener('submit',async e=>{
   const groups=tf.querySelectorAll('.chips');
   groups[0].querySelectorAll('input:checked').forEach(i=>{if(i.value==='אחר'){d.append('entry.658305924','__other_option__');d.append('entry.658305924.other_option_response',tf.querySelector('.other-input').value.trim()||'אחר');}else d.append('entry.658305924',i.value);});
   groups[1].querySelectorAll('input:checked').forEach(i=>d.append('entry.1798547478',i.value));
-  d.append('entry.2080696626',tf.querySelector('#m-price').value.trim()+' (ל־45 דק׳)');
-  {const w=tf.querySelector('#m-work').value.trim(),n=tf.querySelector('#m-notes').value.trim();d.append('entry.421497410',[w?'עובדת כמורה ל: '+w:'',n].filter(Boolean).join(' | '));}
+  d.append('entry.2080696626',tf.querySelector('#m-price').value.trim());
+  {const w=tf.querySelector('#m-work').value.trim(),n=tf.querySelector('#m-notes').value.trim();d.append('entry.421497410',[w?'מלמדת היום: '+w:'',n].filter(Boolean).join(' | '));}
   const b=tf.querySelector('#m-send');b.disabled=true;b.textContent='שולחת...';
   try{await fetch(GF,{method:'POST',mode:'no-cors',body:d});tf.querySelectorAll('.f,.grid2,#m-send').forEach(el=>el.hidden=true);tf.querySelector('.thanks').hidden=false;}
   catch(x){err.textContent='משהו השתבש. אפשר לנסות שוב או לכתוב לנו בוואטסאפ.';b.disabled=false;b.textContent='שליחת פרטים';}
